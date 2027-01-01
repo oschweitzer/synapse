@@ -83,3 +83,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Weather settings: city suggestions are limited to 60 searches per minute and per user, and the 5-city cap is now enforced by the database (migration `0011_weather_locations_cap.sql`), so simultaneous additions cannot exceed it (#41).
 - Dashboards: the 10-dashboard cap is now enforced by the database, which also gives a new dashboard the next free position (migration `0012_dashboards_cap.sql`), so simultaneous creations cannot exceed the cap or share a position (#81).
 - Cleared the `postcss` advisories reported by `npm audit` by upgrading Next.js (#56).
+- Upgraded Next.js from 16.4.3 to 16.5.3, which fixes the advisories `npm audit` reported for `next` 16.0.0 to 16.4.4.
