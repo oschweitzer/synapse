@@ -356,3 +356,10 @@ select.hud-input { padding-right: var(--space-2); }
   .hud-toolbox--canvas .hud-toolbox__inner { clip-path: none; }
   .hud-mindmap .react-flow__minimap { display: none; }
 }
+
+/* Bingo : annonce d'une ligne complète, sans mouvement en mouvement réduit. */
+.hud-bingo-shout { text-align: center; font-family: var(--font-display); font-size: 40px; font-weight: 700; color: var(--ink-100); text-shadow: 0 0 18px var(--pink-400); }
+@media (prefers-reduced-motion: no-preference) {
+  .hud-bingo-shout { animation: hud-bingo-shout var(--motion-slow) var(--ease-out) both; }
+}
+@keyframes hud-bingo-shout { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }

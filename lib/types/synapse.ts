@@ -14,6 +14,48 @@ export type Database = {
   }
   synapse: {
     Tables: {
+      bingo_goals: {
+        Row: {
+          details: string
+          done_at: string | null
+          icon: string
+          is_private: boolean
+          label: string
+          position: number
+          short_label: string
+          theme: string
+          updated_at: string
+          user_id: string
+          year: number
+        }
+        Insert: {
+          details?: string
+          done_at?: string | null
+          icon: string
+          is_private?: boolean
+          label: string
+          position: number
+          short_label: string
+          theme: string
+          updated_at?: string
+          user_id?: string
+          year: number
+        }
+        Update: {
+          details?: string
+          done_at?: string | null
+          icon?: string
+          is_private?: boolean
+          label?: string
+          position?: number
+          short_label?: string
+          theme?: string
+          updated_at?: string
+          user_id?: string
+          year?: number
+        }
+        Relationships: []
+      }
       calendar_events: {
         Row: {
           all_day: boolean

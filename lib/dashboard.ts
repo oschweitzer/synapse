@@ -15,6 +15,7 @@ export const WIDGETS = [
   { id: 'mood', label: 'Humeur', description: 'Humeur du jour.', source: 'Synapse', sensitive: true },
   { id: 'habits', label: 'Habitudes', description: 'Habitudes à cocher.', source: 'Synapse', sensitive: false },
   { id: 'daily-recipe', label: 'Recette du jour', description: 'Recette proposée pour aujourd’hui.', source: 'Synapse', sensitive: false },
+  { id: 'bingo', label: 'Bingo', description: 'Objectifs de l’année en grille.', source: 'Synapse', sensitive: true },
 ] as const
 
 export type WidgetId = (typeof WIDGETS)[number]['id']

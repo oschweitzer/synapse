@@ -182,6 +182,16 @@ Sheet des dépenses est lui-même la source de vérité.
 - Une clé étrangère `(habit_id, user_id)` garantit qu'on ne coche que ses
   propres habitudes, en plus de la RLS.
 
+### Bingo des objectifs — saisie maison
+- Une table `synapse.bingo_goals`, une ligne par case (`user_id`, `year`, `position`), la case centrale
+  n'existant pas en base. Une carte = les lignes d'une année.
+- Le dépôt est public et les objectifs personnels : ils n'entrent qu'en base, par l'import d'un fichier
+  JSON sur `/bingo`, qui remplace la carte de l'année en un seul upsert.
+- Icônes Lucide chargées par leur nom (`lucide-react/dynamic`) : le code ne liste aucune icône propre
+  aux objectifs.
+- Widget « sensible » (interdit sur un dashboard public) ; mode discret mémorisé par appareil, actif au
+  rendu serveur pour ne jamais laisser voir un objectif privé avant la lecture du réglage.
+
 ### Dépenses cash — Google Sheet
 - Le Google Sheet « Dépenses Liquide » reste la source de vérité, éditable à la
   main. Format cible : onglet `Saisies` (`ID | Date | Montant | Catégorie |
@@ -279,6 +289,7 @@ Schéma Postgres dédié, ajouté aux « Exposed schemas » de l'API Supabase. R
 | `recipes`, `meal_plan` | recettes (les courses sont dans Cairn) |
 | `mood_entries` | humeur du jour (1 à 5) et mot facultatif |
 | `habits` / `habit_checks` | habitudes suivies / jours cochés |
+| `bingo_goals` | cases du bingo des objectifs, par année |
 | `sync_runs` | journal des jobs (source, début, fin, statut, erreur) → widget « état des syncs » |
 
 **Migrations — point d'attention.** Le projet Supabase a déjà un historique de
@@ -326,7 +337,7 @@ source en particulier :
 
 ```ts
 type Connector<T> = {
-  id: 'weather' | 'google' | 'garmin' | 'cairn' | 'meals' | 'mood' | 'habits' | 'cash'
+  id: 'weather' | 'google' | 'garmin' | 'cairn' | 'meals' | 'mood' | 'habits' | 'cash' | 'bingo'
   read(userId: string): Promise<{ data: T; syncedAt: Date | null; error?: string }>
 }
 ```
@@ -343,6 +354,7 @@ type Connector<T> = {
 | 6 | **Humeur et habitudes** : saisie rapide quotidienne ; finances et homelab reportés | Bien-être |
 | 7 | **Dépenses cash** : Google Sheet choisi avec le Picker, migration du fichier, CRUD depuis le dashboard | Finances |
 | 8 | **Mind maps** : cartes libres (boîtes, textes, liens) sur React Flow, avec une boîte à outils posée sur le canevas (formes, couleurs, et pour les liens : tracé, flèches, trait, épaisseur, couleur), enregistrées dans `synapse.mindmaps` | Idées et schémas |
+| 9 | **Bingo des objectifs** : carte 5×5 de l’année, widget et page `/bingo`, mode discret, import JSON | Objectifs |
 
 ## 7. Plafonds gratuits à surveiller
 

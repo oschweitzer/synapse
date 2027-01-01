@@ -21,9 +21,9 @@ describe('WIDGETS', () => {
   })
 
   // Instantané : ajouter un widget oblige à décider s'il est sensible.
-  it('marque comme sensibles les données personnelles (mails, santé, argent, humeur)', () => {
+  it('marque comme sensibles les données personnelles (mails, santé, argent, humeur, objectifs)', () => {
     const sensitive = WIDGETS.filter((w) => w.sensitive).map((w) => w.id)
-    expect([...sensitive].sort()).toEqual(['activities', 'cash', 'mail', 'mood', 'sleep', 'trend'])
+    expect([...sensitive].sort()).toEqual(['activities', 'bingo', 'cash', 'mail', 'mood', 'sleep', 'trend'])
   })
 })
 
