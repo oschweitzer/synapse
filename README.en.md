@@ -159,6 +159,20 @@ One-time setup:
 3. **Settings > Reconnect Google**, to grant `drive.file`, then **Choisir le fichier** (Google Picker).
 4. On first connection, the widget offers **Migrer le fichier**: it reads the `2026` tab, shows a preview where each anomaly has to be confirmed (an invalid date is never fixed silently: `24.20.2026` → `24.10.2026` suggested), then creates the three tabs and copies the rows in a single `batchUpdate`. The `2026` tab is left untouched, as an archive. Run again, the migration creates nothing if `Saisies` exists. The final check compares the row count and total with the source (and its `TOTAL` row). Then check how the `Récap` tab renders.
 
+### Goals bingo
+
+**Bingo** page (`/bingo`) and "Bingo" widget: one 5×5 card per year (24 goals in three themes, health, work and personal, plus a free center cell). A cell is ticked in one click (with undo), the date is kept, and completed lines are counted (5 rows, 5 columns, 2 diagonals). The page lists goals by theme with their details and lets you edit their texts. **Discreet mode** ("Mode discret"), remembered per device, hides goals marked private. The widget shows the current year's card (`Europe/Paris`) and, being sensitive, cannot be put on a public dashboard.
+
+A card is created (or replaced) by importing a JSON file on the page. Goals are personal: **keep this file out of the repository**. The 24 goals are listed in grid order, row by row, without the center cell:
+
+```json
+{ "goals": [ { "theme": "personal", "icon": "sprout", "label": "Grow vegetables", "shortLabel": "Garden", "details": "", "private": false, "doneAt": null } ] }
+```
+
+`theme` is `health`, `work` or `personal`; `icon` is a [Lucide](https://lucide.dev/icons) icon name; `label` is at most 45 characters, `shortLabel` 8, `details` 400. `details`, `private` and `doneAt` (ISO date) are optional.
+
+Setup: migration `0015_bingo.sql` (`npm run db:migrate`), `synapse.bingo_goals` table.
+
 ### Mind maps
 
 **Mind maps** page (`/mindmaps`): a list of maps, each with a free-form canvas (zoom, pan, minimap) built on [React Flow](https://reactflow.dev). Free text and boxes (rectangle, rounded, ellipse, diamond), edited with a double-click and resizable; arrow links between any nodes (arrowheads, solid/dashed/dotted line, curved/straight/step, label on the link); a toolbox docked over the canvas (select and pan tools, undo/redo/duplicate/delete, shapes placed with a click on the canvas, fill, border and text swatches that edit the selection, or the defaults for new nodes when nothing is selected; link route, arrows, line style, width and colour, applied to the selected links or to new links; a bottom bar on mobile); undo/redo (Ctrl+Z / Ctrl+Y), duplicate (Ctrl+D), PNG export. Autosaved.

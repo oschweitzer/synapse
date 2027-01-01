@@ -178,6 +178,15 @@ expenses Google Sheet is itself the source of truth.
 - A `(habit_id, user_id)` foreign key guarantees that you can only check your
   own habits, on top of RLS.
 
+### Goals bingo — home-made entry
+- One `synapse.bingo_goals` table, one row per cell (`user_id`, `year`, `position`); the center cell is not
+  stored. A card is the rows of a year.
+- The repository is public and the goals are personal: they only reach the database, by importing a JSON
+  file on `/bingo`, which replaces the year's card in a single upsert.
+- Lucide icons are loaded by name (`lucide-react/dynamic`): the code lists no icon specific to the goals.
+- "Sensitive" widget (not allowed on a public dashboard); discreet mode remembered per device, on during
+  server rendering so a private goal never shows before the setting is read.
+
 ### Cash expenses — Google Sheet
 - The "Dépenses Liquide" Google Sheet stays the source of truth, editable by
   hand. Target format: `Saisies` tab (`ID | Date | Montant | Catégorie |
@@ -274,6 +283,7 @@ A dedicated Postgres schema, added to the Supabase API "Exposed schemas". RLS
 | `recipes`, `meal_plan` | recipes (shopping lives in Cairn) |
 | `mood_entries` | today's mood (1 to 5) and optional word |
 | `habits` / `habit_checks` | tracked habits / checked days |
+| `bingo_goals` | goals bingo cells, per year |
 | `sync_runs` | job log (source, start, end, status, error) → "sync status" widget |
 
 **Migrations — watch out.** The Supabase project already has a migration
@@ -319,7 +329,7 @@ source:
 
 ```ts
 type Connector<T> = {
-  id: 'weather' | 'google' | 'garmin' | 'cairn' | 'meals' | 'mood' | 'habits' | 'cash'
+  id: 'weather' | 'google' | 'garmin' | 'cairn' | 'meals' | 'mood' | 'habits' | 'cash' | 'bingo'
   read(userId: string): Promise<{ data: T; syncedAt: Date | null; error?: string }>
 }
 ```
@@ -336,6 +346,7 @@ type Connector<T> = {
 | 6 | **Mood and habits**: quick daily entry; finances and homelab postponed | Well-being |
 | 7 | **Cash expenses**: Google Sheet chosen with the Picker, file migration, CRUD from the dashboard | Finances |
 | 8 | **Mind maps**: free-form maps (boxes, text, links) on React Flow, with a toolbox docked over the canvas (shapes, colours, and for links: route, arrows, line style, width, colour), saved in `synapse.mindmaps` | Ideas and diagrams |
+| 9 | **Goals bingo**: 5×5 card of the year, widget and `/bingo` page, discreet mode, JSON import | Goals |
 
 ## 7. Free-tier limits to watch
 

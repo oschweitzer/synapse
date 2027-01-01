@@ -18,6 +18,7 @@ const EXPECTED = [
   ['moodConnector', 'mood'],
   ['habitsConnector', 'habits'],
   ['cashConnector', 'cash'],
+  ['bingoConnector', 'bingo'],
 ] as const
 
 describe('connecteurs', () => {

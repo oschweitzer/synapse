@@ -5,6 +5,7 @@ import Link from 'next/link'
 import {
   activitiesConnector,
   agendaConnector,
+  bingoConnector,
   cashConnector,
   dailyRecipeConnector,
   habitsConnector,
@@ -35,6 +36,7 @@ import { DailyRecipeWidget } from '@/components/widgets/DailyRecipe'
 import { HabitsWidget, MoodWidget } from '@/components/widgets/Mood'
 import { GoogleReauthBanner } from '@/components/widgets/GoogleBanner'
 import { CashWidget } from '@/components/widgets/Cash'
+import { BingoWidget } from '@/components/widgets/Bingo'
 import { buttonClass } from '@/components/ui/Button'
 import { AutoLock } from '@/components/lock/AutoLock'
 import { pickerConfig } from '@/lib/google/oauth'
@@ -283,6 +285,23 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         </Suspense>
       ),
     },
+    bingo: {
+      id: 'bingo',
+      title: 'Bingo',
+      span: 4,
+      node: (
+        <Suspense fallback={<WidgetSkeleton title="Bingo" index="auto" icon="grid" span={4} />}>
+          <WidgetSlot
+            refreshId="bingo"
+            title="Bingo"
+            index="auto" icon="grid" span={4}
+            connector={bingoConnector}
+            userId={userId}
+            render={(bingo) => <BingoWidget bingo={bingo} />}
+          />
+        </Suspense>
+      ),
+    },
     'daily-recipe': {
       id: 'daily-recipe',
       title: 'Recette du jour',
@@ -317,6 +336,9 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           </Link>
           <Link href="/cash" className={buttonClass({ size: 'sm' })}>
             Dépenses
+          </Link>
+          <Link href="/bingo" className={buttonClass({ size: 'sm' })}>
+            Bingo
           </Link>
           <Link href="/mindmaps" className={buttonClass({ size: 'sm' })}>
             Mind maps

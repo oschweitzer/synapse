@@ -44,6 +44,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Month view of the agenda widget: a list / month toggle, a calendar grid with Google Calendar colors and keyboard navigation, and the selected day's events below it (#119).
 - Mark a Gmail message as read from the Mails widget (#126).
 - Add and edit items of the Cairn To-do and shopping lists from the widgets (#129).
+- Yearly goals bingo: a dashboard widget and a `/bingo` page with ticking and undo, line count, text editing, discreet mode and JSON import of a year's card (#132). Adds the `lucide-react` dependency and migration `0015_bingo.sql`.
 
 ### Changed
 

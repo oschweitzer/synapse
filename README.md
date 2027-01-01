@@ -159,6 +159,20 @@ Mise en place, une seule fois :
 3. **Réglages > Reconnecter Google**, pour accorder `drive.file`, puis **Choisir le fichier** (Google Picker).
 4. Au premier branchement, le widget propose **Migrer le fichier** : lecture de l’onglet `2026`, aperçu avec chaque anomalie à valider (une date invalide n’est jamais corrigée d’office : `24.20.2026` → `24.10.2026` proposé), puis création des trois onglets et recopie des lignes en un seul `batchUpdate`. L’onglet `2026` reste intact, en archive. Relancée, la migration ne crée rien si `Saisies` existe. Le contrôle final compare lignes et total à la source (et à sa ligne `TOTAL`). Vérifier ensuite le rendu de l’onglet `Récap`.
 
+### Bingo des objectifs
+
+Page **Bingo** (`/bingo`) et widget « Bingo » : une grille 5×5 par année (24 objectifs en trois thèmes, santé, pro et perso, plus une case offerte). Une case se coche d’un clic (annulable), la date est gardée, et les lignes complètes sont comptées (5 lignes, 5 colonnes, 2 diagonales). La page liste les objectifs par thème, avec leurs détails, et permet de modifier les textes. Le **mode discret**, mémorisé par appareil, masque les objectifs marqués privés. Le widget montre la carte de l’année en cours (`Europe/Paris`) et, étant sensible, ne peut pas figurer sur un dashboard public.
+
+Une carte se crée (ou se remplace) en important sur la page un fichier JSON. Les objectifs sont personnels : **garder ce fichier hors du dépôt**. Les 24 objectifs sont dans l’ordre de la grille, ligne par ligne, sans la case centrale :
+
+```json
+{ "goals": [ { "theme": "personal", "icon": "sprout", "label": "Faire un potager", "shortLabel": "Potager", "details": "", "private": false, "doneAt": null } ] }
+```
+
+`theme` vaut `health`, `work` ou `personal` ; `icon` est un nom d’icône [Lucide](https://lucide.dev/icons) ; `label` 45 caractères au plus, `shortLabel` 8, `details` 400. `details`, `private` et `doneAt` (date ISO) sont facultatifs.
+
+Mise en place : migration `0015_bingo.sql` (`npm run db:migrate`), table `synapse.bingo_goals`.
+
 ### Mind maps
 
 Page **Mind maps** (`/mindmaps`) : liste de cartes, chacune avec un canevas libre (zoom, déplacement, minimap) basé sur [React Flow](https://reactflow.dev). Texte libre et boîtes (rectangle, arrondi, ellipse, losange) à éditer par double-clic, redimensionnables ; liens fléchés entre n’importe quels nœuds (flèches, trait plein/tirets/pointillés, courbe/droit/angles, texte sur le lien) ; boîte à outils posée sur le canevas (outils sélection et déplacement, annuler/rétablir/dupliquer/supprimer, formes placées d’un clic sur le canevas, pastilles de remplissage, de bordure et de texte qui modifient la sélection, ou les valeurs par défaut des nouveaux nœuds quand rien n’est sélectionné ; tracé, flèches, trait, épaisseur et couleur des liens, appliqués aux liens sélectionnés ou aux prochains liens ; barre en bas sur mobile) ; annuler/rétablir (Ctrl+Z / Ctrl+Y), dupliquer (Ctrl+D), export PNG. Enregistrement automatique.
